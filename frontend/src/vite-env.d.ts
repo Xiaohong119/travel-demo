@@ -1,4 +1,3 @@
-/// <reference types="vite/client" />
 
 interface ImportMetaEnv {
   readonly VITE_API_BASE?: string;
@@ -7,8 +6,6 @@ interface ImportMetaEnv {
 interface ImportMeta {
   readonly env: ImportMetaEnv;
 }
-
-// 高德JS API（动态加载，仅声明用到的最小面）
 interface AMapMap {
   add(overlay: unknown): void;
 }

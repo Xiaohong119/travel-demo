@@ -85,7 +85,6 @@ export default function MapTab({ health }: { health: Health | null }) {
                     onClick={() => navigateTo(i)}>导航</button>
           </div>
         ))}
-        {/* 一键导航到首站按钮已移除：逐点导航即可（PRD 7.1地图页） */}
       </div>
     </>
   );

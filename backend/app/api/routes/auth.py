@@ -1,4 +1,3 @@
-# 登录与用户接口（PRD 5.7：手机号+验证码；Demo为模拟验证码+内存token，生产换JWT+短信服务）
 import secrets
 import time
 from pathlib import Path
@@ -95,7 +94,6 @@ async def _save_image(file: UploadFile, subdir: str, user_label: str = "") -> st
 
 @router.post("/users/avatar", response_model=UserOut)
 async def upload_avatar(avatar: UploadFile = File(...), token: str = ""):
-    """头像上传（PRD 5.7个人资料）：存 data/uploads/avatars，更新用户头像"""
     with SessionLocal() as db:
         u = _current_user(db, token)
         if not u:
@@ -108,6 +106,5 @@ async def upload_avatar(avatar: UploadFile = File(...), token: str = ""):
 
 @router.post("/upload")
 async def upload_image(file: UploadFile = File(...)):
-    """笔记图片上传（PRD 5.9 GN-04：发布器选图，至多9张由前端控制）"""
     url = await _save_image(file, "guides")
     return {"ok": True, "url": url}

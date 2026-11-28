@@ -1,4 +1,4 @@
-# POI与榜单接口（PRD 5.9发现Tab：实时搜索、同类型替换、评分×热度排行榜）
+# POI与榜单接口
 import httpx
 
 from fastapi import APIRouter, HTTPException
@@ -11,7 +11,6 @@ router = APIRouter()
 
 @router.get("/poi/search")
 async def poi_search(city: str, keyword: str, count: int = 6):
-    """手动替换的POI搜索（PRD 5.1.2）：高德MCP实时优先，种子库模糊兜底"""
     realtime = False
     results: list[dict] = []
     if amap_mcp.available:
@@ -39,7 +38,6 @@ async def poi_search(city: str, keyword: str, count: int = 6):
 
 @router.get("/poi/alternatives")
 async def poi_alternatives(city: str, type: str = "sight", exclude: str = "", count: int = 5):
-    """换一个：同类型候选（PRD 5.1.2）。高德MCP实时优先，种子库轮转兜底"""
     realtime = False
     items: list[dict] = []
     if amap_mcp.available:
@@ -67,7 +65,6 @@ async def poi_alternatives(city: str, type: str = "sight", exclude: str = "", co
 
 
 def _parse_amap_pois(pois: list) -> list[dict]:
-    """高德POI → 榜单项（景点图取photos字段，RNK-02）"""
     items: list[dict] = []
     for p in pois:
         name = str(p.get("name", "") or "")
@@ -100,7 +97,6 @@ def _parse_amap_pois(pois: list) -> list[dict]:
 
 
 async def _amap_rest_pois(city: str, keywords: str, count: int) -> list | None:
-    """高德REST直连兜底（Web服务Key）：MCP子进程不可用时取实时POI。失败返回None。"""
     key = settings.amap_web_key or settings.amap_key
     if not key:
         return None
@@ -113,7 +109,6 @@ async def _amap_rest_pois(city: str, keywords: str, count: int) -> list | None:
             data = r.json()
     except Exception:
         return None
-    # status=0多为Key类型不匹配（REST需Web服务类型Key）
     if str(data.get("status")) != "1":
         return None
     return data.get("pois") or []
@@ -121,7 +116,6 @@ async def _amap_rest_pois(city: str, keywords: str, count: int) -> list | None:
 
 @router.get("/rank")
 async def rank(city: str, type: str = "景点", count: int = 6):
-    """目的地排行榜展示层（PRD 5.9发现Tab上半屏：评分×热度聚合、非AI生成、榜单项带景点图）"""
     items: list[dict] = []
     realtime = False
     if amap_mcp.available:

@@ -4,7 +4,7 @@ import type { UserInfo } from '../services/session';
 import type { RankItem } from '../types';
 
 const CITIES = ['成都', '北京', '杭州', '上海'];
-const MAX_IMAGES = 9; // PRD 5.9 GN-04：选图至多9张
+const MAX_IMAGES = 9;
 const DRAFT_KEY = 'tuban-pub-draft';
 
 const svgProps = {
@@ -37,7 +37,6 @@ function ClockIcon() {
   );
 }
 
-// 发布器（PRD 5.9 GN-03/04：全App唯一发布入口=中央+号；图四式：顶部存草稿/发布+话题行+拍摄信息行）
 export default function Publish({ user, onPublished, onClose }: {
   user: UserInfo | null;
   onPublished?: () => void;
@@ -62,7 +61,6 @@ export default function Publish({ user, onPublished, onClose }: {
     const savedContent = localStorage.getItem(`${DRAFT_KEY}:content`);
     if (savedTitle) setTitle(savedTitle);
     if (savedContent) setContent(savedContent);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -71,8 +69,6 @@ export default function Publish({ user, onPublished, onClose }: {
       .then(([a, b]) => setPois([...a.items, ...b.items]))
       .catch(() => setPois([]));
   }, [city]);
-
-  // 话题推荐（按城市生成；点选追加进正文，随笔记一起提交）
   const topicList = useMemo(() => ([
     `#${city}周末去哪浪`,
     `#${city}行程路线推荐`,

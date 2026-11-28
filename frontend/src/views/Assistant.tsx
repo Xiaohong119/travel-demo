@@ -10,7 +10,6 @@ const CHIPS = [
   '带孩子去北京有什么要注意的',
 ];
 
-// 统一AI助手（PRD 6.1 A-08）：全局悬浮球+独立对话页，技能路由（规划/查榜/查账/闲聊）
 export default function Assistant() {
   const [msgs, setMsgs] = useState<{ role: 'user' | 'assistant'; text: string }[]>([
     { role: 'assistant', text: '我是途伴助手。可以帮你：规划行程、查目的地榜单、查账单花销，也可以直接问我旅行建议。' },

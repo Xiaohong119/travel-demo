@@ -127,8 +127,6 @@ export default function Checklist() {
     setRenamingGroup(null);
   }
 
-  // PRD V1.4：进度百分比可视化全部移除，保留纯勾选（无进度条、无完成计数）
-
   return (
     <>
       <div className="cl-head">

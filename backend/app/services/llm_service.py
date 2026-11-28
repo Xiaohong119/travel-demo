@@ -1,4 +1,4 @@
-# LLM服务：所有模型调用统一走此层（PRD 8.1 AI服务层）
+# LLM服务：所有模型调用统一走此层
 # 记录模型/耗时/token用量，失败自动降级，审计日志落盘
 import asyncio
 import json
@@ -39,7 +39,7 @@ class AIGateway:
 
     @property
     def vision_available(self) -> bool:
-        return self.available  # 同厂商多模态模型共享Key（PRD 6.2）
+        return self.available  # 同厂商多模态模型共享Key
 
     async def chat(
         self,
@@ -131,7 +131,7 @@ class AIGateway:
                 "elapsed_ms": resp.get("elapsed_ms", 0)}
 
     async def vision_json(self, system: str, image_b64: str, mime: str = "jpeg") -> dict:
-        """多模态调用（小票识别管线，PRD 6.5）"""
+        """多模态调用"""
         messages = [
             {"role": "system", "content": system},
             {"role": "user", "content": [
@@ -149,7 +149,6 @@ class AIGateway:
 
     @staticmethod
     def extract_json(text: str) -> Optional[dict]:
-        """从 ```json / ``` / 裸{} 中抽取JSON"""
         if not text:
             return None
         m = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", text, re.S)

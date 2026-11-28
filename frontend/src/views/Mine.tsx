@@ -4,7 +4,6 @@ import { session, type UserInfo } from '../services/session';
 import type { ExpenseList, TripSummary } from '../types';
 import type { TabKey } from './Home';
 
-// 我的页（PRD 5.7：手机号+验证码登录；图三式资料头卡+服务宫格；点击登录弹出图五式全屏登录页）
 export default function Mine({ onUser, setTab }: {
   onUser?: (u: UserInfo | null) => void;
   setTab?: (t: TabKey) => void;
@@ -122,7 +121,6 @@ export default function Mine({ onUser, setTab }: {
 
   return (
     <>
-      {/* 资料头卡（图三式：头像+昵称+更新资料chip） */}
       <div className="mine-hero">
         <div className="mine-hero-top">
           <button className="mine-avatar" title={user ? '点击更换头像' : '点击登录'}
@@ -166,7 +164,6 @@ export default function Mine({ onUser, setTab }: {
         </div>
       </div>
 
-      {/* 渐变邀请横幅（图三式） */}
       <div className="mine-banner">
         <span aria-hidden="true" style={{ fontSize: 26 }}>🎁</span>
         <div>
@@ -176,7 +173,6 @@ export default function Mine({ onUser, setTab }: {
         <button onClick={invite}>立即邀请</button>
       </div>
 
-      {/* 我的服务宫格（图三式，点按直达各功能） */}
       <div className="mine-section-title">我的服务</div>
       <div className="card">
         <div className="grid4">
@@ -189,7 +185,6 @@ export default function Mine({ onUser, setTab }: {
         </div>
       </div>
 
-      {/* 设置与关于（图三式列表行） */}
       <div className="mine-section-title">设置与关于</div>
       <div className="card">
         {user && (
@@ -214,8 +209,6 @@ export default function Mine({ onUser, setTab }: {
         <div className="setting-row"><span>致谢</span><span className="muted">hello-agents · 高德开放平台</span></div>
         <div className="setting-row"><span>隐私</span><span className="muted">头像/位置/相册仅用于当前功能，不做他用</span></div>
       </div>
-
-      {/* ── 全屏登录页（图五式：手机验证码登录） ── */}
       {loginOpen && (
         <div className="login-mask">
           <div className="login-page">

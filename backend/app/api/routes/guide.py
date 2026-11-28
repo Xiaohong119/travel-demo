@@ -1,4 +1,3 @@
-# 攻略笔记接口（PRD 5.9：UGC发布先审后发+信任分级+点赞）
 import json
 from datetime import date, timedelta
 
@@ -13,7 +12,7 @@ from ...seed_pois import find_poi_by_title
 router = APIRouter()
 
 def _guide_verified(db, poi_title: str, poi_city: str) -> bool:
-    """信任分级（PRD 5.8）：近三个月内系统数据验证到访——行程景点或关联消费"""
+    """信任分级"""
     if not poi_title:
         return False
     since = (date.today() - timedelta(days=90)).isoformat()
@@ -41,7 +40,7 @@ def _guide_verified(db, poi_title: str, poi_city: str) -> bool:
 
 @router.get("/guides")
 def list_guides(city: str = ""):
-    """攻略笔记流（PRD 5.9 GN-01：发现Tab下半屏，验证档优先排序；封面取第一张上传图）"""
+    """攻略笔记流"""
     with SessionLocal() as db:
         stmt = select(Guide).where(Guide.status == "published", Guide.deleted.is_(False))
         if city:
@@ -61,7 +60,7 @@ def list_guides(city: str = ""):
 
 @router.get("/guides/{guide_id}")
 def guide_detail(guide_id: int):
-    """笔记详情（PRD 5.9 GN-02：图文正文+全部图片+关联POI卡片）"""
+    """笔记详情"""
     with SessionLocal() as db:
         g = db.scalar(select(Guide).where(
             Guide.id == guide_id, Guide.status == "published", Guide.deleted.is_(False)))
@@ -78,7 +77,7 @@ def guide_detail(guide_id: int):
 
 @router.post("/guides")
 def publish_guide(req: GuideIn):
-    """发布攻略笔记（PRD 5.9 GN-05：先审后发——敏感词过滤，命中即拦截）"""
+    """发布攻略笔记"""
     passed, reason = check_text(req.title + req.content)
     status = "published" if passed else "blocked"
     with SessionLocal() as db:

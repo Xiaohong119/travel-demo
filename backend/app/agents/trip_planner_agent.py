@@ -1,6 +1,3 @@
-# 行程规划Agent：一句话→结构化行程（PRD 5.1），LLM优先生成+模板降级
-# 流程：参数抽取 → 候选POI组装(grounding) → LLM从候选中选点 → 校验层 → 降级模板
-# 原则：宁可少推荐不推荐不存在的地方；AI不可用时降级真实数据模板并明示
 import asyncio
 import re
 
@@ -17,7 +14,7 @@ _ENRICH_CONCURRENCY = 5
 
 
 def extract_params(query: str) -> dict:
-    """规则抽取：城市/天数/预算/同行人（规则兜底，PRD 6.3失败降级路径）"""
+    """规则抽取：城市/天数/预算/同行人"""
     city = next((c for c in CITIES if c in query), "")
     m = re.search(r"(\d+)\s*天", query)
     days = int(m.group(1)) if m else 3
@@ -132,14 +129,10 @@ def build_template(city: str, params: dict) -> tuple[list[dict], float]:
 
     return days, total
 
-
-# 坐标增强采纳阈值（度）：约5km。种子坐标为近似值，真实坐标可能偏移，
-# 阈值仅用于拦"检索到完全错误地点"的情况（如泛名匹配到异地同名POI）
 _MAX_COORD_SHIFT = 0.05
 
 
 def _names_match(title: str, amap_name: str) -> bool:
-    """名称一致性校验：去括号副标题后互相包含即认为同一地点（与种子库匹配同规则）"""
     core_t = title.split("（")[0].strip()
     core_a = amap_name.split("(")[0].split("（")[0].strip()
     return bool(core_t) and bool(core_a) and len(core_t) >= 2 and len(core_a) >= 2 \
@@ -147,15 +140,13 @@ def _names_match(title: str, amap_name: str) -> bool:
 
 
 def _coord_trustworthy(item: dict, lng: float, lat: float) -> bool:
-    """偏移校验：已有坐标时，新坐标偏移超阈值则不采纳（防把种子坐标"增强"成错误坐标）"""
     old_lng, old_lat = item.get("lng"), item.get("lat")
     if not old_lng or not old_lat:
-        return True  # 无旧坐标可对照，只靠名称校验
+        return True
     return abs(lng - old_lng) <= _MAX_COORD_SHIFT and abs(lat - old_lat) <= _MAX_COORD_SHIFT
 
 
 async def enrich_with_amap(city: str, days: list[dict]) -> tuple[list[dict], bool]:
-    """高德实时POI增强：并发检索替换poi_id与坐标（名称/偏移双校验不通过则保留原值）"""
     if not amap_mcp.available:
         return days, False
     sem = asyncio.Semaphore(_ENRICH_CONCURRENCY)

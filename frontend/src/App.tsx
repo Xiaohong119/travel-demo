@@ -12,7 +12,6 @@ import Mine from './views/Mine';
 import Assistant from './views/Assistant';
 import Publish from './views/Publish';
 
-// 五Tab+中央发布键（PRD 7.1）：首页/地图/➕/发现/记账；清单并入首页、我的收进首页头像
 const TABS = [
   { key: 'home', name: '首页' },
   { key: 'map', name: '地图' },
@@ -20,7 +19,6 @@ const TABS = [
   { key: 'expense', name: '记账' },
 ] as const;
 
-// 线性SVG图标（stroke继承currentColor，选中态由CSS color切换）
 const ICON_PROPS = {
   width: 22, height: 22, viewBox: '0 0 24 24', fill: 'none',
   stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round',
@@ -68,9 +66,7 @@ export default function App() {
     return () => window.removeEventListener('tuban-user', sync);
   }, []);
 
-  // 沉浸页隐藏悬浮球（PRD 6.1：发布器内自动隐藏，避免打断关键操作）
   const fabHidden = tab === 'publish' || tab === 'assistant';
-  // 发布页/记账页/我的页隐藏全局页头（沉浸式页面）
   const headerHidden = tab === 'publish' || tab === 'expense' || tab === 'mine';
 
   return (
@@ -105,7 +101,6 @@ export default function App() {
             {t.name}
           </button>
         ))}
-        {/* 中央发布键：全App唯一发布入口（PRD 5.9 GN-03） */}
         <button
           className={`tab-plus ${tab === 'publish' ? 'active' : ''}`}
           title="发布攻略笔记（唯一发布入口）"

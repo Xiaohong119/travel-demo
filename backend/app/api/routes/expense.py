@@ -1,4 +1,4 @@
-# 记账接口（PRD 5.2：快捷记账/币种折算/小票识别/软删除）
+# 记账接口
 import base64
 from typing import Optional
 
@@ -16,7 +16,6 @@ router = APIRouter()
 
 @router.post("/expenses")
 def add_expense(req: ExpenseIn):
-    """快捷记账（PRD 5.2.1）：币种折算+自动关联当前行程最近景点"""
     passed, reason = check_text(req.note + req.merchant)
     if not passed:
         raise HTTPException(400, reason)
@@ -28,7 +27,6 @@ def add_expense(req: ExpenseIn):
         rate = DEMO_RATES.get(req.currency)
         if rate is None:
             raise HTTPException(400, f"暂不支持的币种：{req.currency}（演示汇率表：{list(DEMO_RATES)}）")
-        # 自动关联：该行程最后一个景点标签（EXP-04）
         poi_title = ""
         if req.trip_id is not None:
             last = db.scalar(
@@ -74,7 +72,6 @@ def list_expenses(trip_id: Optional[int] = None):
 
 @router.delete("/expenses/{expense_id}")
 def delete_expense(expense_id: int):
-    """删除账单（软删除）：账单列表左滑删除入口"""
     with SessionLocal() as db:
         exp = db.scalar(
             select(Expense).where(Expense.id == expense_id, Expense.deleted.is_(False))
@@ -88,7 +85,6 @@ def delete_expense(expense_id: int):
 
 @router.post("/expenses/photo", response_model=PhotoSuggestion)
 async def photo_expense(photo: UploadFile = File(...)):
-    """拍照记账（PRD 5.2.2）：VLM识别生成待确认建议，用户确认后走 /api/expenses 入账"""
     if not gateway.vision_available:
         return PhotoSuggestion(ok=False,
                                message="未配置视觉模型Key（.env中LLM_API_KEY），请手动录入")

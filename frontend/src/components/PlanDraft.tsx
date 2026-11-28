@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { api } from '../services/api';
 import type { PlanResponse, PoiOption } from '../types';
 
-// 行程草案组件（PRD 5.1：选点组装主路径与助手对话辅路径共用，逐项调整后保存）
 export default function PlanDraft({ res, onSaved }: {
   res: PlanResponse;
   onSaved?: (tripId: number, title: string) => void;

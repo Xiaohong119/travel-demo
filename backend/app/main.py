@@ -1,4 +1,4 @@
-# FastAPI装配：CORS白名单 + 路由注册 + 静态前端托管（PRD 8.1接入纪律）
+# FastAPI装配：CORS白名单 + 路由注册 + 静态前端托管
 import asyncio
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -13,8 +13,8 @@ from .services.amap_service import amap_mcp
 from .services.llm_service import close_client
 
 _ROOT = Path(__file__).resolve().parents[2]
-_DIST = _ROOT / "frontend" / "dist"  # React TSX PWA 构建产物
-_UPLOADS = _ROOT / "data" / "uploads"  # 上传文件（头像/笔记图片），绝对路径防CWD漂移
+_DIST = _ROOT / "frontend" / "dist"
+_UPLOADS = _ROOT / "data" / "uploads"
 
 
 @asynccontextmanager

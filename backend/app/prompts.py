@@ -1,4 +1,4 @@
-# Prompt集中管理（参考tender-selection prompt_library / hr-portfolio prompts/）
+# Prompt集中管理
 # 所有system提示词唯一来源；业务代码只引用，不内联
 PLANNER_SYSTEM = (
     "你是资深旅行规划师。只输出一个JSON对象，禁止任何多余文字。结构：\n"

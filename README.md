@@ -1,22 +1,3 @@
-<div align="center">
-
-# 途伴 · 一站式 AI 旅行助手
-
-**一句话生成行程 → 保存 → 地图看路线 → 快捷记账 → 旅行回忆**
-
-[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
-[![SQLite](https://img.shields.io/badge/SQLite-FF7F50?logo=sqlite&logoColor=white)](https://www.sqlite.org/)
-[![License](https://img.shields.io/badge/License-MIT-yellow)](#license)
-
-按 PRD V1.2 企业级纪律实现的 P0 主线 Demo。
-后端 FastAPI + SQLAlchemy 2.0（SQLite），前端 React TSX PWA，模型调用走 OpenAI 兼容协议（默认 DashScope/qwen），实时 POI 走高德 MCP。
-
-</div>
-
 ---
 
 ## 目录
@@ -99,7 +80,7 @@
 ### 1. 克隆并安装
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/Xiaohong119/travel-demo.git
 cd tuban-demo
 
 # 后端依赖
@@ -266,10 +247,3 @@ python -m pytest tests/ -q
 8. **账号体系**：手机号验证码登录——Demo 期单用户起步
 9. **原生 App**（远期可选）：Expo（React Native，TSX 语法延续），预览用 Expo Go 免 Android Studio
 
-## 明确不做（Demo 范围纪律）
-
-多人协同、支付、语音输入、榜单 UGC 社区、离线地图。
-
-## License
-
-[MIT](LICENSE)（如需其他协议请自行替换）

@@ -109,7 +109,6 @@ class GuideLike(Base, TimestampMixin):
 
 
 class User(Base, TimestampMixin):
-    """用户（PRD 5.7：手机号+验证码主账号；Demo为内存token，生产换JWT）"""
     __tablename__ = "users"
 
     id: Mapped[int] = mapped_column(primary_key=True)

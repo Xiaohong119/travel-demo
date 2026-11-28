@@ -1,5 +1,3 @@
-# 校验层（PRD 6.6四道防线的代码对应物）
-# LLM输出必须通过：POI白名单校验 + 时间逻辑校验，才能作为草案返回或入库
 import re
 
 from .seed_pois import find_poi_by_title

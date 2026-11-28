@@ -1,5 +1,3 @@
-// 途伴设计令牌 · TS常量（与tokens.css一一对应，供组件/图表内联样式引用）
-// 规则：禁止在组件里硬编码色值，一律引用此处或CSS变量（设计规范9章）
 
 export const COLORS = {
   primary: '#FFD93D',

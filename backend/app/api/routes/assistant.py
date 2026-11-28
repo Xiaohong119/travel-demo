@@ -1,4 +1,3 @@
-# AI助手接口（PRD 6.1/5.1：一句话规划、选点组装、统一对话，含每日额度护栏）
 import json
 import math
 from datetime import date
@@ -19,7 +18,6 @@ from .poi import rank
 
 router = APIRouter()
 
-# 助手每日免费额度（PRD 6.1成本护栏：生成类设额度，超限降级引导文案）
 ASSISTANT_DAILY_LIMIT = 50
 # demo内存态：仅当日键，多worker/重启即失效，生产需换共享存储（Redis/DB）
 _assistant_quota: dict[str, int] = {}
@@ -48,7 +46,6 @@ def _assistant_quota_left() -> int:
 
 @router.post("/plan", response_model=PlanResponse)
 async def plan(req: PlanRequest):
-    """一句话生成行程（PRD 5.1）：计入每日额度，额度用完降级模板并明示（可用性优先）"""
     passed, reason = check_text(req.query)
     if not passed:
         raise HTTPException(400, reason)
@@ -58,18 +55,15 @@ async def plan(req: PlanRequest):
         _bump_quota(today)
     result = await generate_plan(req.query, allow_llm=allow_llm)
     if allow_llm and result.get("source") == "blocked":
-        _refund_quota(today)  # 未触达LLM的拦截（如未覆盖城市）不计费
+        _refund_quota(today)
     result["quota_left"] = _assistant_quota_left()
     return PlanResponse(**result)
 
-
-# ───── 选点组装（PRD 5.1主路径：发现Tab/地图勾选POI → 组装 → AI补全衔接） ─────
 
 ASSEMBLE_DEFAULT_SLOTS = ["09:00-11:30", "12:00-13:30", "14:30-17:00", "18:00-19:30"]
 
 
 def _assemble_skeleton(req: AssembleRequest) -> tuple[list[dict], float]:
-    """勾选POI → 规则排布：每天上午/下午各一个景点、中午/晚上各一餐，保持勾选顺序"""
     sights = []
     meals = []
     for p in req.pois:
@@ -153,7 +147,6 @@ async def _assemble_enrich(req: AssembleRequest, days: list[dict],
 
 @router.post("/itineraries/assemble", response_model=PlanResponse)
 async def assemble(req: AssembleRequest):
-    """选点组装（PRD 5.1主路径）：勾选POI→规则排布→AI补全衔接（降级规则补全并明示）"""
     passed, reason = check_text("".join(p.title for p in req.pois))
     if not passed:
         raise HTTPException(400, reason)
@@ -165,7 +158,6 @@ async def assemble(req: AssembleRequest):
     if not days:
         raise HTTPException(400, "勾选的地点未能组成行程")
     issues: list[str] = []
-    # AI补全计入每日额度（与/plan同一护栏口径）；额度用完时规则补全，功能仍可用
     allow_llm = not _quota_exceeded()
     today = date.today().isoformat()
     if allow_llm:
@@ -183,10 +175,6 @@ async def assemble(req: AssembleRequest):
             "destination": destination, "days": days,
             "total_est_cost": round(total, 2), "issues": issues,
             "quota_left": _assistant_quota_left()}
-
-
-# ───── 统一AI助手（PRD 6.1 A-08：唯一对话入口，意图路由+上下文+每日额度） ─────
-
 
 def _rule_intent(msg: str) -> tuple[str, str]:
     """关键词意图规则（LLM分类失败时的降级路径）"""

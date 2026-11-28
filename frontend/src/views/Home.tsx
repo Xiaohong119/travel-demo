@@ -106,7 +106,6 @@ export default function Home({ setTab, user }: { setTab: (t: TabKey) => void; us
 
   return (
     <>
-      {/* 问候区：点头像进入“我的”（PRD 7.1：我的退出导航栏收进首页头像） */}
       <div className="card greet-card">
         <div style={{ cursor: 'pointer' }} onClick={() => setTab('mine')}>
           <div className="greet-title">{greeting()}{user ? `，${user.nickname || '旅行者'}` : ''}</div>
@@ -119,7 +118,6 @@ export default function Home({ setTab, user }: { setTab: (t: TabKey) => void; us
         </button>
       </div>
 
-      {/* 待出行行程卡 */}
       {upcoming && detail ? (
         <div className="card trip-hero">
           <div className="trip-hero-top">
@@ -133,7 +131,6 @@ export default function Home({ setTab, user }: { setTab: (t: TabKey) => void; us
         <div className="card"><div className="empty">还没有待出行的行程，去「发现」看看榜单和攻略吧</div></div>
       )}
 
-      {/* 清单卡片（行前准备/购物清单，并入首页；无行程时空态仍提供入口） */}
       <div className="card">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div className="day-title" style={{ marginTop: 0 }}>出行清单</div>
@@ -152,7 +149,6 @@ export default function Home({ setTab, user }: { setTab: (t: TabKey) => void; us
         )}
       </div>
 
-      {/* 攻略笔记（图三式图左文右卡片；点击站内直看详情） */}
       <div className="card">
         <div className="day-title" style={{ marginTop: 0 }}>📓 攻略笔记</div>
         <div className="muted" style={{ marginBottom: 10 }}>来自真实用户的旅行笔记 · 点击卡片直接看</div>
@@ -179,7 +175,6 @@ export default function Home({ setTab, user }: { setTab: (t: TabKey) => void; us
         ))}
       </div>
 
-      {/* 笔记详情弹层（站内直看，GN-02） */}
       {openGuide && (
         <div className="record-mask" onClick={() => setOpenGuide(null)}>
           <div className="record-page" onClick={(e) => e.stopPropagation()}>

@@ -1,4 +1,4 @@
-# 高德服务：MCP客户端封装（PRD 8.2地图选型"生产升级路径"的实现）
+# 高德服务：MCP客户端封装
 # 单实例共享一个 amap-mcp-server 子进程；调用失败永不抛出——返回None，由调用方兜底
 import asyncio
 import json

@@ -1,4 +1,3 @@
-# 行程与清单接口（PRD 5.3/5.4：保存/明细/结束旅行/清单自定义分组）
 from fastapi import APIRouter, HTTPException
 from sqlalchemy import func, select
 
@@ -212,7 +211,6 @@ def trip_detail(trip_id: int):
 
 @router.post("/trips/{trip_id}/finish")
 async def finish_trip(trip_id: int):
-    """结束旅行：生成AI旅行日记草稿（降级模板），标记finished（PRD 5.5）"""
     with SessionLocal() as db:
         t = db.scalar(select(Trip).where(Trip.id == trip_id))
         if not t:

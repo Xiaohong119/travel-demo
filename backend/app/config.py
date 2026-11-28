@@ -2,7 +2,6 @@ from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-# app/config.py -> parents[2] = tuban-demo 根目录
 _ROOT = Path(__file__).resolve().parents[2]
 
 

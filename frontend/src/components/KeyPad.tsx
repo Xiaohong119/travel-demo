@@ -1,5 +1,3 @@
-// 自定义数字键盘（App感关键组件，参考鲨鱼记账记一笔页）
-// 布局：4×4网格，完成键右下黄色跨两行
 interface Props {
   value: string;
   onChange: (next: string) => void;
@@ -17,7 +15,6 @@ export default function KeyPad({ value, onChange, onDone, disabled }: Props) {
       onChange((value || '0') + '.');
       return;
     }
-    // 数字：小数位最多2位，总位数限制9位，防前导零
     const next = value + k;
     const [, dec] = next.split('.');
     if (next.replace('.', '').length > 9) return;

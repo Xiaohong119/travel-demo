@@ -1,5 +1,3 @@
-# 种子POI库：真实知名地点，坐标为演示用近似值（生产环境替换为高德POI API实时数据）
-# type: sight=景点 meal=餐饮 hotel=住宿
 CITY_POIS: dict[str, list[dict]] = {
     "成都": [
         {"poi_id": "cd-001", "title": "成都大熊猫繁育研究基地", "type": "sight",
@@ -104,14 +102,12 @@ CITY_POIS: dict[str, list[dict]] = {
     ],
 }
 
-# 演示用固定汇率（生产环境接汇率API每日更新，PRD 5.2.3）
 DEMO_RATES = {"CNY": 1.0, "USD": 7.1, "EUR": 7.8, "JPY": 0.048, "HKD": 0.91}
 
 CITIES = list(CITY_POIS.keys())
 
 
 def find_poi_by_title(city: str, title: str) -> dict | None:
-    """POI白名单匹配：精确→包含匹配（去括号副标题后）"""
     pois = CITY_POIS.get(city, [])
     for p in pois:
         if title == p["title"]:

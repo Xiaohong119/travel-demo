@@ -1,4 +1,3 @@
-// 类型定义：与后端Pydantic模型一一对应（hello-agents第13章"自底向上数据建模"思想）
 export interface PlanItem {
   time_slot: string;
   title: string;
@@ -139,7 +138,7 @@ export interface AssembleItemIn {
 
 export interface AssistantResp {
   ok: boolean;
-  intent: string; // plan/rank/expenses/chat/blocked/quota
+  intent: string;
   reply: string;
   plan?: PlanResponse;
   rank?: { ok: boolean; realtime: boolean; city: string; items: RankItem[] };

@@ -1,4 +1,3 @@
-/* 途伴样式 · 温暖治愈系（全部引用 design/tokens.css 令牌，禁止硬编码色值） */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body {
   font-family: var(--t-font-family);
