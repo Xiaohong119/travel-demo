@@ -1,0 +1,12 @@
+{
+  "name": "途伴 · 一站式AI旅行助手",
+  "short_name": "途伴",
+  "description": "说人话，得行程——AI行程规划 / 快捷记账 / 旅行回忆",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f5f2",
+  "theme_color": "#FF7A3C",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
